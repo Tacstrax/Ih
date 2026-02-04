@@ -1,0 +1,25 @@
+-- Project ? - Purple Aesthetic Sky Loader
+local id = "rbxassetid://6224825691"
+
+-- Vyčištění staré oblohy
+for _, obj in pairs(game.Lighting:GetChildren()) do
+    if obj:IsA("Sky") then
+        obj:Destroy()
+    end
+end
+
+-- Vytvoření nové Project ? oblohy
+local sky = Instance.new("Sky")
+sky.Name = "ProjectOtaznik_Sky"
+sky.SkyboxBk = id
+sky.SkyboxDn = id
+sky.SkyboxFt = id
+sky.SkyboxLf = id
+sky.SkyboxRt = id
+sky.SkyboxUp = id
+sky.SunAngularSize = 0 -- Odstraní slunce pro lepší look
+sky.Parent = game.Lighting
+
+-- Bonus: Nastavení atmosféry pro lepší barvy
+game.Lighting.FogEnd = 100000
+game.Lighting.ClockTime = 0 -- Nastaví noc, aby obloha zářila
